@@ -1,4 +1,6 @@
-package controller;
+//АВТОР: Вятчанин Дмитрий
+
+package controller.readers;
 
 import shared.entites.abstractions.Entity;
 import shared.entites.abstractions.EntityCollection;
@@ -20,7 +22,7 @@ import org.json.simple.JSONObject;
 import org.json.simple.parser.JSONParser;
 import org.json.simple.parser.ParseException;
 
-import controller.abstractions.EntityRowReader;
+import controller.readers.abstractions.EntityRowReader;
 
 public class FileReader {
     private final HashMap<String, EntityRowReader> readers;
