@@ -1,4 +1,4 @@
-package controller.abstractions;
+package controller.readers.abstractions;
 
 import shared.entites.abstractions.Entity;
 
