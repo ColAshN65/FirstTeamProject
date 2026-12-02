@@ -23,6 +23,11 @@
 hs_err_pid*
 replay_pid*
 
-/project/test/
-/project/src/main/java/test/
+
 /project/target/
+
+# IntelliJ IDEA
+.idea/
+*.iml
+out/
+.gitignore 
