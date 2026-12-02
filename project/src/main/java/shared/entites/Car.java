@@ -34,4 +34,18 @@ public class Car extends Entity {
 
         return this.releaseDate.compareTo(car.getReleaseDate());
     }
+
+    @Override 
+    public String toString(){
+
+        var sb = new StringBuilder();
+        sb.append("МАШИНА: ");
+        sb.append(enginePower);
+        sb.append("лс, \"");
+        sb.append(model);
+        sb.append("\", ");
+        sb.append(releaseDate);
+
+        return sb.toString();
+    } 
 }

@@ -38,4 +38,22 @@ public class User extends Entity {
 
         return Integer.compare(this.age, user.getAge());
     }
+
+    
+    @Override 
+    public String toString(){
+
+        var sb = new StringBuilder();
+        sb.append("ПОЛЬЗОВАТЕЛЬ: №");
+        sb.append(name);
+        sb.append(", ");
+        sb.append(email);
+        sb.append(", ");
+        sb.append(password);
+        sb.append(", ");
+        sb.append(age);
+        sb.append("лет");
+
+        return sb.toString();
+    } 
 }

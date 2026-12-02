@@ -32,4 +32,19 @@ public class Bus extends Entity {
 
         return Integer.compare(this.mileage, bus.mileage);
     }
+
+    @Override 
+    public String toString(){
+
+        var sb = new StringBuilder();
+        sb.append("АВТОБУС: №");
+        sb.append(number);
+        sb.append(", \"");
+        sb.append(model);
+        sb.append("\", ");
+        sb.append(mileage);
+        sb.append("км.");
+
+        return sb.toString();
+    } 
 }
