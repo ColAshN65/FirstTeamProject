@@ -53,11 +53,14 @@ public class FileReader {
                 try {
                     JSONObject json = (JSONObject) obj;
                     String type = (String) json.get("type");
-                    
-                    if (!rowReader.getType().equals(type)) { continue; }
+
+                    if (!readers.containsKey(type)){
+                        logger.log(Level.WARNING, "Не найден обработчик для типа \"%s\"");
+                        continue;
+                    }
 
                     String row = json.toJSONString(); 
-                    T entity = rowReader.readRow(row);
+                    Entity entity = readers.get(type).readRow(row);
                     if (entity != null) {
                         entities.add(entity);
                     }
