@@ -5,16 +5,16 @@ import org.json.simple.parser.JSONParser;
 import org.json.simple.parser.ParseException;
 
 import controller.abstractions.EntityRowReader;
-import shared.entites.Car;
+import shared.entites.abstractions.Entity;
 
 import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
 
-public class CarReader implements EntityRowReader<Car> {
+public class CarReader implements EntityRowReader {
     private final JSONParser parser = new JSONParser();
 
     @Override
-    public Car readRow(String row) {
+    public Entity readRow(String row) {
         try {
             JSONObject json = (JSONObject) parser.parse(row);
 

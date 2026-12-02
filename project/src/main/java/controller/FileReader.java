@@ -3,7 +3,6 @@ package controller;
 import shared.entites.abstractions.Entity;
 import shared.entites.abstractions.EntityCollection;
 import shared.entites.abstractions.EntityCollectionFactory;
-import shared.entites.abstractions.EntityCollectionFactory;
 import shared.logging.abstractions.Level;
 import shared.logging.abstractions.Logger;
 
@@ -12,7 +11,9 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Optional;
 
 import org.json.simple.JSONArray;
 import org.json.simple.JSONObject;
@@ -21,18 +22,18 @@ import org.json.simple.parser.ParseException;
 
 import controller.abstractions.EntityRowReader;
 
-public class FileReader<T extends Entity> {
-    private final EntityRowReader<T> rowReader;
+public class FileReader {
+    private final HashMap<String, EntityRowReader> readers;
     private final EntityCollectionFactory factory;
     private final Logger logger;
 
-    public FileReader(EntityRowReader<T> rowReader, EntityCollectionFactory factory, Logger logger) {
-        this.rowReader = rowReader;
+    public FileReader(HashMap<String, EntityRowReader> readers, EntityCollectionFactory factory, Logger logger) {
+        this.readers = readers;
         this.factory = factory;
         this.logger = logger;
     }
-
-    public EntityCollection read(String path) {
+    
+    public Optional<EntityCollection> read(String path) {
         logger.log(Level.INFO, String.format("Начало чтения файла: %s", path));
         List<Entity> entities = new ArrayList<>();
 
@@ -40,7 +41,7 @@ public class FileReader<T extends Entity> {
             Path filePath = Path.of(path);
             if (!Files.exists(filePath)) {
                 logger.log(Level.WARNING, String.format("Файл не найден: %s", path));
-                return factory.createEntityCollection(entities);
+                return Optional.empty();
             }
 
             String content = Files.readString(filePath, StandardCharsets.UTF_8);
@@ -70,6 +71,6 @@ public class FileReader<T extends Entity> {
             logger.log(Level.FATAL, String.format("Ошибка чтения файла (%s): %s", path, e.getMessage()));
         }
 
-        return new factory.createEntityCollection(entities);
+        return Optional.of(factory.createEntityCollection(entities));
     }
 }

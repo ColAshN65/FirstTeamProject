@@ -5,13 +5,13 @@ import org.json.simple.parser.JSONParser;
 import org.json.simple.parser.ParseException;
 
 import controller.abstractions.EntityRowReader;
-import shared.entites.User;
+import shared.entites.abstractions.Entity;
 
-public class UserReader implements EntityRowReader<User> {
+public class UserReader implements EntityRowReader {
     private final JSONParser parser = new JSONParser();
 
     @Override
-    public User readRow(String row) {
+    public Entity readRow(String row) {
         try {
             JSONObject json = (JSONObject) parser.parse(row);
 
