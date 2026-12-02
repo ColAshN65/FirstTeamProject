@@ -2,6 +2,8 @@ package controller;
 
 import shared.entites.abstractions.Entity;
 import shared.entites.abstractions.EntityCollection;
+import shared.entites.abstractions.EntityCollectionFactory;
+import shared.entites.abstractions.EntityCollectionFactory;
 import shared.logging.abstractions.Level;
 import shared.logging.abstractions.Logger;
 
@@ -21,10 +23,12 @@ import controller.abstractions.EntityRowReader;
 
 public class FileReader<T extends Entity> {
     private final EntityRowReader<T> rowReader;
+    private final EntityCollectionFactory factory;
     private final Logger logger;
 
-    public FileReader(EntityRowReader<T> rowReader, Logger logger) {
+    public FileReader(EntityRowReader<T> rowReader, EntityCollectionFactory factory, Logger logger) {
         this.rowReader = rowReader;
+        this.factory = factory;
         this.logger = logger;
     }
 
@@ -36,7 +40,7 @@ public class FileReader<T extends Entity> {
             Path filePath = Path.of(path);
             if (!Files.exists(filePath)) {
                 logger.log(Level.WARNING, String.format("Файл не найден: %s", path));
-                return new EntityCollection(entities);
+                return factory.createEntityCollection(entities);
             }
 
             String content = Files.readString(filePath, StandardCharsets.UTF_8);
@@ -66,6 +70,6 @@ public class FileReader<T extends Entity> {
             logger.log(Level.FATAL, String.format("Ошибка чтения файла (%s): %s", path, e.getMessage()));
         }
 
-        return new EntityCollection(entities);
+        return new factory.createEntityCollection(entities);
     }
 }
