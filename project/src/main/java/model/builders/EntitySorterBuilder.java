@@ -39,7 +39,7 @@ public class EntitySorterBuilder implements SorterBuilder {
     @Override
     public EntitySorter build() {
         if (alternativeMode) {
-            return new EvenOnlyBubbleEntitySorter(comparator, logger);
+            return new EvenOnlyBubbleEntitySorter(comparator, factory, logger);
         }
         return new BubbleEntitySorter(comparator, factory, logger);
     }
