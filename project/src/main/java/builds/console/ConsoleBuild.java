@@ -31,25 +31,28 @@ import shared.entites.DefaultEntityCollectionFactory;
 import shared.entites.abstractions.Entity;
 import shared.entites.abstractions.EntityCollectionFactory;
 import shared.logging.ConsoleLogger;
+import shared.logging.FileLogger;
 import shared.logging.abstractions.Logger;
 import view.abstractions.CollectionPresenter;
 import view.abstractions.ErrorPresenter;
 import view.console.ConsoleCollectionPresenter;
 import view.console.ConsoleErrorPresenter;
+import view.file.EntityCollectionFileWriter;
 
 public class ConsoleBuild {
     
-    public static ConsoleAppController createController(){
+    public static ConsoleAppController createController(FileLogger fileLogger){
 
         Random random = new Random();
 
         //Shared
-        Logger logger = new ConsoleLogger();
+        Logger logger = fileLogger;
         EntityCollectionFactory entityCollectionFactory = new DefaultEntityCollectionFactory();
 
         //View
         ErrorPresenter errorPresenter = new ConsoleErrorPresenter();
         CollectionPresenter collectionPresenter = new ConsoleCollectionPresenter();
+        CollectionPresenter entityCollectionFileWriter = new EntityCollectionFileWriter("results", logger);
 
         //Model
         Comparator<Entity> comparator = new DefaultComporator();
@@ -85,7 +88,7 @@ public class ConsoleBuild {
         
 
         EntityCollectionReader consoleReader = new ConsoleReader(consoleCollectionReader, randomCollectionReader, fileCollectionReader, logger, scanner, errorPresenter, collectionPresenter);
-        ConsoleCollectionHandler consoleCollectionHandler = new ConsoleCollectionHandler(entitySorterBuilder, entityFinder, collectionPresenter, consoleEntityReader, scanner);
+        ConsoleCollectionHandler consoleCollectionHandler = new ConsoleCollectionHandler(entitySorterBuilder, entityFinder, entityCollectionFileWriter, consoleEntityReader, scanner);
         
         return new ConsoleAppController(consoleReader, consoleCollectionHandler, logger, errorPresenter);
     }
