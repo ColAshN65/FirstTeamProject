@@ -34,7 +34,7 @@ public class ConsoleCollectionReader implements EntityCollectionReader {
 
         System.out.println("Введите количество сущностей:");
 
-        var count = Integer.parseInt(scanner.nextLine());
+        var count = scanner.nextInt();
 
         for(int i = 0; i < count; i++){
 
