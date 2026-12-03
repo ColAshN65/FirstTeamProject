@@ -73,7 +73,7 @@ public class ConsoleReader implements EntityCollectionReader{
 
         while(true){
             System.out.println("Введите путь к файлу:");
-            var pathRow = scanner.nextLine();
+            var pathRow = scanner.next();
 
             try{
                 Path path = Path.of(pathRow);
