@@ -1,4 +1,6 @@
-package test.framework;
+//АВТОР: Страшников Денис
+
+package tests.framework;
 
 import java.util.ArrayList;
 import java.util.List;

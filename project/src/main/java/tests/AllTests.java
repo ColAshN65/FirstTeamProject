@@ -1,6 +1,8 @@
-package test;
+//АВТОР: Страшников Денис
 
-import test.framework.TestRunner;
+package tests;
+
+import tests.framework.TestRunner;
 
 public class AllTests {
 

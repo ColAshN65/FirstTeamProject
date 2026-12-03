@@ -1,7 +1,9 @@
-package test;
+//АВТОР: Страшников Денис
+
+package tests;
 
 import controller.abstractions.EntityReader;
-import test.framework.TestRunner;
+import tests.framework.TestRunner;
 
 public class EntityReaderTest {
 

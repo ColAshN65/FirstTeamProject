@@ -1,8 +1,10 @@
-package test;
+//АВТОР: Страшников Денис
+
+package tests;
 
 import java.time.LocalDate;
 import shared.entites.Car;
-import test.framework.TestRunner;
+import tests.framework.TestRunner;
 
 public class CarTest {
 

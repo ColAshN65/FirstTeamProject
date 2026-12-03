@@ -1,7 +1,9 @@
-package test;
+//АВТОР: Страшников Денис
+
+package tests;
 
 import shared.entites.User;
-import test.framework.TestRunner;
+import tests.framework.TestRunner;
 
 public class UserTest {
 

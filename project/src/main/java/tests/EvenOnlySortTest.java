@@ -1,7 +1,10 @@
-package test;
+//АВТОР: Страшников Денис
+
+package tests;
 
 import java.lang.reflect.Method;
-import test.framework.TestRunner;
+
+import tests.framework.TestRunner;
 
 public class EvenOnlySortTest {
 
