@@ -1,0 +1,14 @@
+[
+  { "type": "Bus", "number": 100, "model": "ЛиАЗ-5292", "mileage": 150000 },
+  { "type": "Car", "enginePower": 150, "model": "Toyota Camry", "releaseDate": "2020-05-12" },
+  { "type": "Bus", "number": 200, "model": "ЛиАЗ-5292", "mileage": 200000 },
+  { "type": "User", "name": "Иван", "password": "qwerty", "email": "ivan@mail.ru", "age": 25 },
+  { "type": "Car", "enginePower": 150, "model": "Toyota Camry", "releaseDate": "2020-05-16" },
+  { "type": "Bus", "number": 400, "model": "ЛиАЗ-5292", "mileage": 250000 },
+  { "type": "User", "name": "Максим", "password": "12345678", "email": "msx@mail.ru", "age": 25 },
+  { "type": "Bus", "number": 100, "model": "ЛиАЗ-5292", "mileage": 200000 },
+  { "type": "Bus", "number": 100, "model": "ЛиАЗ-5292", "mileage": 150000 },
+  { "type": "User", "name": "Александр", "password": "3ysrydsf78", "email": "alex@mail.ru", "age": 25 },
+  { "type": "User", "name": "Олег", "password": "XXXXXXXXX", "email": "oleg@mail.ru", "age": 25 },
+  { "type": "Car", "enginePower": 150, "model": "Toyota Camry", "releaseDate": "2020-05-17" }
+]

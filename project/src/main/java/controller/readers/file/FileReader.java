@@ -68,7 +68,7 @@ public class FileReader implements EntityFileReader{
                     String type = (String) json.get("type");
 
                     if (!readers.containsKey(type)){
-                        logger.log(Level.WARNING, "Не найден обработчик для типа \"%s\"");
+                        logger.log(Level.WARNING, "Не найден обработчик для типа \"%s\"".formatted(type));
                         continue;
                     }
 
