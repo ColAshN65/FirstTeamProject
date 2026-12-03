@@ -2,7 +2,6 @@ package model.builders;
 
 import model.abstractions.EntitySorter;
 import model.abstractions.SorterBuilder;
-import model.comparators.DefaultComporator;
 import model.sorters.BubbleEntitySorter;
 import model.sorters.EvenOnlyBubbleEntitySorter;
 import shared.entites.abstractions.Entity;
@@ -16,10 +15,10 @@ public class EntitySorterBuilder implements SorterBuilder {
     private final Comparator<Entity> comparator;
     private boolean alternativeMode;
 
-    public EntitySorterBuilder(Logger logger) {
+    public EntitySorterBuilder(Logger logger, Comparator<Entity> comparator) {
         this.logger = logger;
-        this.comparator = new DefaultComporator();
         this.alternativeMode = false;
+        this.comparator = comparator;
     }
 
     @Override

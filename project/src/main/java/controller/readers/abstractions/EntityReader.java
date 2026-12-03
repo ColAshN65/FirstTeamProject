@@ -1,10 +1,8 @@
 package controller.readers.abstractions;
 
-import java.util.Optional;
-
-import shared.entites.abstractions.EntityCollection;
+import shared.entites.abstractions.Entity;
 
 public interface EntityReader {
 
-    public Optional<EntityCollection> readEntities();
+    public Entity readEntity() throws Exception;
 }

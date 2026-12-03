@@ -1,6 +1,6 @@
 //АВТОР: Вятчанин Дмитрий
 
-package controller.readers;
+package controller.readers.file;
 
 import org.json.simple.JSONObject;
 import org.json.simple.parser.JSONParser;
@@ -15,6 +15,11 @@ import java.time.format.DateTimeParseException;
 
 public class CarReader implements EntityRowReader {
     private final JSONParser parser = new JSONParser();
+    private final CarBuilder builder;
+
+    public CarReader(CarBuilder builder) {
+        this.builder = builder;
+    }
 
     @Override
     public Entity readRow(String row) {
@@ -29,8 +34,7 @@ public class CarReader implements EntityRowReader {
             if (model == null || model.isBlank()) throw new IllegalArgumentException("Модель пустая");
             if (releaseDate.isAfter(LocalDate.now())) throw new IllegalArgumentException("Дата в будущем");
 
-            return new CarBuilder()
-                    .setEnginePower(enginePower)
+            return builder.setEnginePower(enginePower)
                     .setModel(model)
                     .setReleaseDate(releaseDate)
                     .build();
@@ -38,7 +42,4 @@ public class CarReader implements EntityRowReader {
             throw new IllegalArgumentException("Ошибка парсинга Car: " + e.getMessage(), e);
         }
     }
-
-	@Override
-	public String getType() { return "car"; }
 }

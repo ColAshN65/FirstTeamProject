@@ -1,7 +1,9 @@
-
+import builds.console.ConsoleBuild;
 
 public class Main {
     public static void main(String[] args) {
-        System.out.println("Hello world!");
+
+        var controller = ConsoleBuild.createController();
+        controller.run();
     }
 }
