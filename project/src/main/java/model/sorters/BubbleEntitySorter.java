@@ -3,6 +3,7 @@ package model.sorters;
 import model.abstractions.EntitySorter;
 import shared.entites.abstractions.Entity;
 import shared.entites.abstractions.EntityCollection;
+import shared.entites.abstractions.EntityCollectionFactory;
 import shared.logging.abstractions.Level;
 import shared.logging.abstractions.Logger;
 
@@ -12,9 +13,11 @@ import java.util.List;
 public class BubbleEntitySorter extends EntitySorter {
 
     private final Logger logger;
+    private final EntityCollectionFactory factory;
 
-    public BubbleEntitySorter(Comparator<Entity> comparator, Logger logger) {
+    public BubbleEntitySorter(Comparator<Entity> comparator, EntityCollectionFactory factory, Logger logger) {
         super(comparator);
+        this.factory = factory;
         this.logger = logger;
     }
 
@@ -45,7 +48,7 @@ public class BubbleEntitySorter extends EntitySorter {
         }
 
         logger.log(Level.INFO, "Конец сортировки");
-        return entities;
+        return factory.createEntityCollection(list);
     }
 
 }

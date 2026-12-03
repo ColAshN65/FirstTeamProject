@@ -54,7 +54,7 @@ public class ConsoleBuild {
         //Model
         Comparator<Entity> comparator = new DefaultComporator();
         EntityFinder entityFinder = new DefaultEntityFinder(logger, 4);
-        SorterBuilder entitySorterBuilder = new EntitySorterBuilder(logger, comparator);
+        SorterBuilder entitySorterBuilder = new EntitySorterBuilder(logger, comparator, entityCollectionFactory);
 
         //Controller
         Scanner scanner = new Scanner(System.in);
