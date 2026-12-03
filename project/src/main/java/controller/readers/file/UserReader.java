@@ -1,14 +1,22 @@
-package controller;
+//АВТОР: Вятчанин Дмитрий
+
+package controller.readers.file;
 
 import org.json.simple.JSONObject;
 import org.json.simple.parser.JSONParser;
 import org.json.simple.parser.ParseException;
 
-import controller.abstractions.EntityRowReader;
+import controller.builders.UserBuilder;
+import controller.readers.abstractions.EntityRowReader;
 import shared.entites.abstractions.Entity;
 
 public class UserReader implements EntityRowReader {
     private final JSONParser parser = new JSONParser();
+    private final UserBuilder builder;
+
+    public UserReader(UserBuilder builder) {
+        this.builder = builder;
+    }
 
     @Override
     public Entity readRow(String row) {
@@ -25,8 +33,7 @@ public class UserReader implements EntityRowReader {
             if (email == null || !email.contains("@")) throw new IllegalArgumentException("Некорректный email");
             if (age < 18 || age > 120) throw new IllegalArgumentException("Возраст вне диапазона");
 
-            return new UserBuilder()
-                    .setName(name)
+            return builder.setName(name)
                     .setPassword(password)
                     .setEmail(email)
                     .setAge(age)
@@ -35,7 +42,4 @@ public class UserReader implements EntityRowReader {
             throw new IllegalArgumentException("Ошибка парсинга User: " + e.getMessage(), e);
         }
     }
-
-	@Override
-	public String getType() { return "user"; }
 }

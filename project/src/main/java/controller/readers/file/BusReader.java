@@ -1,14 +1,22 @@
-package controller;
+//АВТОР: Вятчанин Дмитрий
+
+package controller.readers.file;
 
 import org.json.simple.JSONObject;
 import org.json.simple.parser.JSONParser;
 import org.json.simple.parser.ParseException;
 
-import controller.abstractions.EntityRowReader;
+import controller.builders.BusBuilder;
+import controller.readers.abstractions.EntityRowReader;
 import shared.entites.abstractions.Entity;
 
 public class BusReader implements EntityRowReader {
     private final JSONParser parser = new JSONParser();
+    private final BusBuilder builder;
+
+    public BusReader(BusBuilder builder) {
+        this.builder = builder;
+    }
 
     @Override
     public Entity readRow(String row) {
@@ -23,8 +31,7 @@ public class BusReader implements EntityRowReader {
             if (model == null || model.isBlank()) throw new IllegalArgumentException("Модель пустая");
             if (mileage < 0) throw new IllegalArgumentException("Пробег < 0");
 
-            return new BusBuilder()
-                    .setNumber(number)
+            return builder.setNumber(number)
                     .setModel(model)
                     .setMileAge(mileage)
                     .build();
@@ -32,7 +39,4 @@ public class BusReader implements EntityRowReader {
             throw new IllegalArgumentException("Ошибка парсинга Bus: " + e.getMessage(), e);
         }
     }
-
-	@Override
-	public String getType() { return "bus"; }
 }
