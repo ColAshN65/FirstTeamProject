@@ -82,9 +82,9 @@ public class EntityCollectionGeneratorBuild {
 
         var entityGenerators = new ArrayList<EntityReader>();
 
-        //entityGenerators.add(busGenerator);
+        entityGenerators.add(busGenerator);
         entityGenerators.add(carGenerator);
-        //entityGenerators.add(userGenerator);
+        entityGenerators.add(userGenerator);
 
         return new RandomReader(random, entityCollectionFactory, entityGenerators);
     }

@@ -52,7 +52,7 @@ public class ConsoleReader implements EntityCollectionReader{
             
             case 2:
                 //generate() может выбросить исключение. Обработка передается выше по уровню.
-                var collection = randomReader.generate(50);
+                var collection = randomReader.generate(300);
 
                 System.err.println("Сгенерирована коллекция:");
                 collectionPresenter.sendCollection(collection);
@@ -73,7 +73,7 @@ public class ConsoleReader implements EntityCollectionReader{
 
         while(true){
             System.out.println("Введите путь к файлу:");
-            var pathRow = scanner.nextLine();
+            var pathRow = scanner.next();
 
             try{
                 Path path = Path.of(pathRow);
